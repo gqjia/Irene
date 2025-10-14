@@ -1,0 +1,25 @@
+model_args:
+  vocab_size: 10000
+  max_seq_len: 1024
+  embedding_dim: 512
+  num_heads: 8
+  num_layers: 8
+  ffn_dim: 2048
+  dropout: 0.1
+  rope_theta: 10000.0
+train_args:
+  batch_size: 16
+  lr: 0.0001
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_steps: 1000
+  total_steps: 100000
+  train_dataset_file_path: "data/TinyStories-train.txt"
+  val_dataset_file_path: "data/TinyStories-valid.txt"
+  train_dataset_tokenized_file_path: "data/TinyStories-train-tokenized.dat"
+  valid_dataset_tokenized_file_path: "data/TinyStories-valid-tokenized.dat"
+  vocab_filepath: "model/vocab.txt"
+  merges_filepath: "model/merges.txt"
+  device: "cuda"
+  checkpoint_dir: "/datadisk"
+  epochs: 10
